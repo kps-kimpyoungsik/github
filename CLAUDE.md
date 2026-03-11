@@ -1,27 +1,30 @@
 # CLAUDE.md
 
 > This file provides guidance for AI assistants (including Claude Code) working in this repository.
+> Last updated: 2026-03-11
 
 ## Repository Overview
 
 - **Repository**: kps-kimpyoungsik/github
-- **Status**: Newly initialized repository
+- **Remote**: `http://local_proxy@127.0.0.1:41305/git/kps-kimpyoungsik/github`
+- **Status**: Newly initialized — only `CLAUDE.md` exists so far
+- **Default branch**: `master`
 
 ## Project Structure
 
-This repository is in its initial setup phase. As the project grows, update this section to reflect the directory layout.
+This repository is in its initial setup phase. Only the AI guidance file exists at this time.
 
 ```
 /
-├── CLAUDE.md          # AI assistant guidance (this file)
-└── (project files)    # To be added
+└── CLAUDE.md          # AI assistant guidance (this file)
 ```
+
+Update this section as files and directories are added.
 
 ## Development Setup
 
 ### Prerequisites
 
-<!-- Update with actual prerequisites as the project takes shape -->
 - Git
 
 ### Getting Started
@@ -29,60 +32,79 @@ This repository is in its initial setup phase. As the project grows, update this
 ```bash
 git clone <repository-url>
 cd github
-# Add setup steps here (e.g., npm install, pip install, etc.)
+# Add language-specific setup steps here as the project grows
+# e.g., npm install, pip install -r requirements.txt, etc.
 ```
 
 ## Common Commands
 
-<!-- Populate these as the project adds tooling -->
+| Task   | Command              |
+|--------|----------------------|
+| Build  | _Not configured yet_ |
+| Test   | _Not configured yet_ |
+| Lint   | _Not configured yet_ |
+| Format | _Not configured yet_ |
 
-| Task       | Command             |
-|------------|---------------------|
-| Build      | _Not configured yet_ |
-| Test       | _Not configured yet_ |
-| Lint       | _Not configured yet_ |
-| Format     | _Not configured yet_ |
+Populate this table as tooling is added.
+
+## Git Workflow
+
+### Branch Naming
+
+| Type           | Pattern                          | Example                          |
+|----------------|----------------------------------|----------------------------------|
+| Features       | `feature/<short-description>`    | `feature/add-auth`               |
+| Bug fixes      | `fix/<short-description>`        | `fix/login-crash`                |
+| Chores         | `chore/<short-description>`      | `chore/update-deps`              |
+| AI/Claude work | `claude/<task-id>-<session-id>`  | `claude/claude-md-abc123-XyZwV`  |
+
+### Commit Messages
+
+- Start with an imperative verb: `Add`, `Fix`, `Update`, `Remove`, `Refactor`
+- Keep the subject line under 72 characters
+- One logical change per commit
+
+### Push Workflow
+
+```bash
+# Push a branch and set its upstream tracking
+git push -u origin <branch-name>
+```
+
+AI assistants must only push to `claude/`-prefixed branches assigned for their session.
 
 ## Coding Conventions
 
 ### General
 
-- Write clear, self-documenting code; add comments only where the logic is non-obvious
+- Write clear, self-documenting code; add comments only where logic is non-obvious
 - Keep functions focused and small
 - Prefer explicit over implicit
 - Follow the principle of least surprise
-
-### Git Workflow
-
-- Use descriptive commit messages: start with a verb in imperative mood (e.g., "Add", "Fix", "Update")
-- Keep commits atomic — one logical change per commit
-- Branch naming: use prefixes like `feature/`, `fix/`, `chore/` for topic branches
+- No trailing whitespace; end files with a newline
 
 ### Code Style
 
 - Follow the language-specific conventions adopted by this project
 - Run the linter and formatter before committing (once configured)
-- No trailing whitespace; end files with a newline
 
 ## Testing Guidelines
 
 - Write tests for new functionality
 - Ensure all tests pass before pushing
-- Place test files alongside source files or in a dedicated `tests/` directory (to be decided)
+- Place test files alongside source files or in a dedicated `tests/` directory (to be decided once the project language/framework is chosen)
 
-## Key Files to Know
+## Key Files
 
-| File / Directory | Purpose |
-|------------------|---------|
+| File / Directory | Purpose                                       |
+|------------------|-----------------------------------------------|
 | `CLAUDE.md`      | AI assistant guidance and project conventions |
 
-<!-- Add rows as the project grows -->
+Add rows here as the project grows.
 
 ## Architecture Notes
 
-<!-- Document architectural decisions, patterns, and design principles here as the project evolves -->
-
-_No architecture decisions recorded yet._
+_No architectural decisions recorded yet. Document them here as they are made._
 
 ## AI Assistant Instructions
 
@@ -90,7 +112,8 @@ When working in this repository:
 
 1. **Read before writing** — always read existing files before modifying them
 2. **Stay focused** — only make changes that are directly requested or clearly necessary
-3. **Don't over-engineer** — prefer simple, minimal solutions
+3. **Don't over-engineer** — prefer simple, minimal solutions; avoid abstractions until there is a clear need
 4. **Respect existing patterns** — match the style and conventions already in use
-5. **Test your changes** — run the test suite after making modifications (once available)
-6. **Update this file** — when adding new tooling, conventions, or architectural decisions, keep CLAUDE.md current
+5. **Test your changes** — run the test suite after modifications (once configured)
+6. **Use the correct branch** — develop on the `claude/` branch assigned for your session; never push to `master` without explicit permission
+7. **Update this file** — when adding tooling, conventions, or architectural decisions, keep `CLAUDE.md` current and note the date of the update
